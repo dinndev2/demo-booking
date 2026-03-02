@@ -1,0 +1,3 @@
+<%= link_to new_interview_slot_path(day: "#{day}"), id: "day-#{day}", data: { turbo_frame: "modal-content" }, class: "#{current_day?(day&.to_i) ? 'text-white bg-red-400' : ''} day sm:text-xl lg:text-3xl flex items-center justify-center p-5 h-10 text-lg m-2 sm:h-16 lg:h-20 font-semibold rounded-lg border border-gray-200" do %>
+  <%= day %>
+<% end %>

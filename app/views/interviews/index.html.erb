@@ -1,0 +1,15 @@
+<div class="grid grid-cols-7 mx-auto max-w-5xl" data-controller="calendar">
+  <% ["Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun"].each do |wday| %>
+    <div class="day text-lg flex items-center justify-center p-2 text-gray-400 font-bold rounded-lg border-gray-200">
+      <%= wday %>
+    </div>
+  <% end %>
+  <% @calendar_arr.each do |day| %>
+    <% if !day.nil? %>
+      <%= render partial: "interview_slots/tile", locals: {day: day} %> 
+    <% else %>
+      <span class="day sm:text-xl lg:text-3xl flex items-center justify-center p-5 h-10 text-lg m-2 sm:h-16 lg:h-20 font-semibold rounded-lg border border-gray-200">
+      </span>
+    <% end %>
+  <% end %>
+</div>

@@ -1,0 +1,143 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+ html {
+  scroll-behavior: smooth;
+}
+
+.object-cover {
+  object-fit: cover;
+ }
+
+ @keyframes show {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+ }
+
+ @keyframes pop {
+  from {
+    scale: 1;
+  }
+
+  to {
+    scale: 1.1;
+  }
+ }
+
+#modal {
+  transition: opacity;
+  transition-duration: 200ms;
+  animation-timing-function: ease-in-out;
+}
+
+#modal-content-wrapper {
+  transition: scale;
+  transition-duration: 200ms;
+  animation-timing-function: ease-in-out;
+}
+
+
+.show {
+  opacity: 1;
+  pointer-events: auto;
+  animation-name: show
+}
+
+.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pop {
+  scale: 1.1;
+  animation-name: pop ;
+}
+
+.fade {
+  scale: 1;
+}
+
+.invisible-form {
+  display: none
+}
+
+/* Subtle scrollbar styling for in-card lists */
+.scrollbar-subtle {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.scrollbar-subtle::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scrollbar-subtle::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-subtle::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.scrollbar-subtle:hover::-webkit-scrollbar-thumb {
+  background-color: #94a3b8;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 1000px;
+  min-height: 0; 
+  box-sizing: border-box;
+ 
+}
+
+@keyframes calFadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes calSlideLeft {
+  from { opacity: 0; transform: translateX(10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes calSlideRight {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes calPop {
+  0%   { transform: scale(1); }
+  60%  { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* apply to the calendar grid container */
+.cal-animate-in { animation: calFadeUp 180ms ease-out; }
+
+/* directional month change */
+.cal-slide-left  { animation: calSlideLeft 180ms ease-out; }
+.cal-slide-right { animation: calSlideRight 180ms ease-out; }
+
+/* apply to a selected tile */
+.cal-pop { animation: calPop 220ms ease-out; }
